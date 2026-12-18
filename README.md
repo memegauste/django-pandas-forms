@@ -8,13 +8,9 @@ with one database query per relation field per form instance.
 
 ## Requirements
 
-- Python 3.12 or newer; CI runs Python 3.12, 3.13, 3.14 and 3.15.
-- Django `>=6.1.2,<6.2` and pandas `>=3.0.6,<4` (installed automatically).
+- Python 3.12 or newer.
+- Django `>=6.1.4,<6.2` and pandas `>=3.1.2,<4` (installed automatically).
 - Configured Django settings, normally provided by your Django project.
-
-Python 3.15 is included as a compatibility check. Consult Django's
-[supported Python versions](https://docs.djangoproject.com/en/6.1/faq/install/#what-python-version-can-i-use-with-django)
-before choosing your production interpreter.
 
 ## Installation
 
@@ -204,11 +200,13 @@ python -m build
 python -m twine check --strict dist/*
 ```
 
-Tests use an in-memory SQLite database and require no external services. CI
-enforces at least 90% test coverage, runs the four Python versions, checks style,
-builds wheel and source distributions, installs both in clean environments and
-runs `tests/smoke_install.py`. Build artifacts can be downloaded from the workflow
-run. To install a locally built wheel:
+Tests use an in-memory SQLite database and require no external services. CI runs
+the suite on Python 3.12 through 3.15 and enforces at least 90% coverage.
+The Python 3.15 job also checks style, builds the wheel and source distribution,
+and runs `tests/smoke_install.py` in a fresh environment for each distribution.
+Both packages are available as workflow artifacts.
+
+To install a locally built wheel:
 
 ```sh
 python -m pip install dist/django_pandas_forms-0.1.0-py3-none-any.whl
