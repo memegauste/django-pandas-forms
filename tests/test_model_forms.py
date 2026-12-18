@@ -90,17 +90,20 @@ def test_model_field_validation_errors(field, value):
     assert field not in form.cleaned_data[0]
 
 
-def test_dataframe_nulls_do_not_bypass_required_fields_or_call_defaults():
-    form = ProductForm(
-        pd.DataFrame(
-            [
-                {"name": "one", "count": pd.NA, "note": pd.NA},
-                {"name": "two", "count": 0, "note": ""},
-            ]
-        )
+@pytest.mark.parametrize("nullable_dtypes", [False, True], ids=["inferred", "nullable"])
+def test_dataframe_nulls_do_not_bypass_required_fields_or_call_defaults(nullable_dtypes):
+    data = pd.DataFrame(
+        [
+            {"name": "one", "count": pd.NA, "note": pd.NA},
+            {"name": "two", "count": 0, "note": ""},
+        ]
     )
+    if nullable_dtypes:
+        data = data.astype({"count": "Int64", "note": "string"})
+    form = ProductForm(data)
     assert not form.is_valid()
     assert "count" in form.errors[0]
+    assert "count" not in form.cleaned_data[0]
     assert form.cleaned_data[0]["note"] is None
     assert form.cleaned_data[1]["count"] == 0
     assert form.cleaned_data[1]["note"] == ""

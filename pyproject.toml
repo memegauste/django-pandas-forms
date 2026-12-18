@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=80"]
+requires = ["setuptools>=84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -10,8 +10,8 @@ readme = "README.md"
 requires-python = ">=3.12"
 authors = [{name = "memegauste", email = "memegauste@gmail.com"}]
 dependencies = [
-    "Django>=6.1.2,<6.2",
-    "pandas>=3.0.6,<4",
+    "Django>=6.1.4,<6.2",
+    "pandas>=3.1.2,<4",
 ]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -28,9 +28,9 @@ classifiers = [
 
 [project.optional-dependencies]
 test = [
-    "pytest>=9.1.1,<10",
+    "pytest>=9.2.0,<10",
     "pytest-django>=4.14,<5",
-    "pytest-cov>=7,<8",
+    "pytest-cov>=7.1.0,<8",
 ]
 
 [project.urls]
